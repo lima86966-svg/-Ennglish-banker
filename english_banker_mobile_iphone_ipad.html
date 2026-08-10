@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>English Banker • Mobile</title>
+<style>
+:root{--navy:#071b33;--blue:#155fa0;--gold:#c9a13a;--line:#d9e4f0;--muted:#68758a;--ok:#198754;--bg:#f3f7fb}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:#172033;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+body{padding-bottom:env(safe-area-inset-bottom)}
+button,input,textarea,select{font:inherit}
+button{min-height:46px;border:0;border-radius:13px;padding:11px 14px;background:var(--navy);color:#fff;font-weight:800;touch-action:manipulation}
+button:active{transform:scale(.98)}
+button.gold{background:var(--gold);color:var(--navy)}
+button.soft{background:#e8f1fb;color:var(--navy)}
+button.ok{background:var(--ok)}
+header{background:linear-gradient(145deg,#071b33,#155fa0);color:white;padding:calc(18px + env(safe-area-inset-top)) 16px 20px}
+.wrap{width:100%;max-width:900px;margin:auto}
+.eyebrow{font-size:10px;letter-spacing:.12em;font-weight:900;color:#ead88f;text-transform:uppercase}
+h1{font-size:26px;line-height:1.12;margin:7px 0}
+.subtitle{font-size:13px;line-height:1.45;color:#dce8f6}
+.topnav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+main{padding:12px 12px 28px}
+.tabs{position:sticky;top:0;z-index:10;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:var(--bg);padding:6px 0}
+.tab{min-height:42px;padding:7px 4px;background:#fff;color:var(--navy);border:1px solid var(--line);font-size:12px}
+.tab.active{background:var(--navy);color:#fff}
+.panel{display:none}.panel.active{display:block}
+.grid{display:grid;gap:10px}.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}.g2{grid-template-columns:1fr}
+.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:14px;box-shadow:0 5px 18px #0c223e0b}
+.metric h3{margin:0;color:var(--muted);font-size:10px;text-transform:uppercase}
+.num{font-size:25px;font-weight:900;color:var(--navy);margin-top:4px}
+.hero{display:block}.today{background:linear-gradient(135deg,#edf5ff,#fff);border:1px solid #d6e7fb;border-radius:15px;padding:15px}
+.pill{display:inline-block;border-radius:99px;padding:6px 9px;margin:2px;background:#e8f1fb;color:var(--blue);font-size:11px;font-weight:900}
+.goldP{background:#fff7df;color:#7b5a10}
+.meta{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:12px}.box{background:#fff;border:1px solid var(--line);border-radius:11px;padding:9px}.box span{display:block;font-size:9px;color:var(--muted);text-transform:uppercase;font-weight:900}.box strong{font-size:15px}
+.progress{height:10px;background:#e4ebf2;border-radius:99px;overflow:hidden;margin-top:13px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--gold),#21a67a)}
+.small{font-size:12px;line-height:1.5;color:var(--muted)}
+.notice{border-left:4px solid var(--gold);background:#fff9e8;border-radius:9px;padding:11px;font-size:12px;line-height:1.45;margin-top:10px}
+.topicGrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}.topicGrid button{min-height:40px;font-size:11px;padding:8px}
+.form{display:grid;gap:10px}.field label{display:block;font-size:10px;font-weight:900;color:var(--muted);text-transform:uppercase;margin-bottom:5px}
+input,textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:#fff;font-size:16px}
+textarea{min-height:105px;resize:vertical}
+.lesson{border:1px solid var(--line);border-radius:13px;padding:12px;margin-top:10px}
+.prompt{background:var(--navy);color:#eef6ff;border-radius:12px;padding:13px;white-space:pre-wrap;font-family:ui-monospace,Menlo,monospace;font-size:12px;line-height:1.5}
+.audioRow{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+.month{border:1px solid var(--line);border-radius:14px;background:#fff;padding:13px}.month h3{margin:6px 0}.month .pill{font-size:10px}
+.stepbar{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:10px 0}.step{min-height:50px;font-size:9px;padding:5px 2px;background:#fff;color:var(--navy);border:1px solid var(--line)}.step.active{background:var(--navy);color:#fff}.step.done{background:#e7f7ef;color:#176b46}
+.drawer{position:fixed;inset:0;background:#03101caa;z-index:50;display:none}.drawer.open{display:block}
+.side{position:absolute;inset:0;background:#f7fbff;overflow:auto;padding:calc(10px + env(safe-area-inset-top)) 12px calc(86px + env(safe-area-inset-bottom))}
+.drawerHead{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.drawerHead button{min-width:80px}
+.stickyActions{position:fixed;left:0;right:0;bottom:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);z-index:60;display:grid;grid-template-columns:70px 1fr 1fr;gap:6px}.stickyActions button{min-height:46px;padding:7px 5px;font-size:11px}
+audio{width:100%;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:11px}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:var(--navy);color:#fff}
+.reportBox{background:#f7fbff;border:1px solid var(--line);border-radius:13px;padding:12px;margin-top:10px}
+@media(min-width:700px){main{padding:20px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:14px}.topnav{display:flex}.topicGrid{grid-template-columns:repeat(3,1fr)}.side{inset:auto 0 0 auto;width:min(760px,100%);padding:20px}.stickyActions{left:auto;width:min(760px,100%)}}
+@media(prefers-reduced-motion:no-preference){button{transition:transform .08s}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">English Banker • iPhone / iPad</div>
+<h1>Inglês para Banker em 9 meses</h1>
+<div class="subtitle">Versão otimizada para toque: 195 dias úteis • 45 min/dia • áudio • prática oral • relatório semanal.</div>
+<div class="topnav"><button class="gold" onclick="go('hoje')">▶ Começar</button><button class="soft" onclick="go('cronograma')">📅 9 meses</button><button class="soft" onclick="go('relatorio')">📊 Relatório</button><button class="soft" onclick="go('historico')">📚 Histórico</button></div>
+</div></header>
+
+<main class="wrap">
+<div class="tabs"><button class="tab active" data-tab="hoje">Hoje</button><button class="tab" data-tab="cronograma">9 meses</button><button class="tab" data-tab="relatorio">Relatório</button><button class="tab" data-tab="historico">Histórico</button></div>
+
+<section id="hoje" class="panel active">
+<div class="grid g4">
+<div class="card metric"><h3>Dias feitos</h3><div class="num" id="mDone">0</div></div>
+<div class="card metric"><h3>Aderência</h3><div class="num" id="mAdh">0%</div></div>
+<div class="card metric"><h3>Score</h3><div class="num" id="mScore">0.0</div></div>
+<div class="card metric"><h3>Erro principal</h3><div class="num" id="mError" style="font-size:15px">—</div></div>
+</div>
+
+<div class="card" style="margin-top:10px"><div class="hero"><div class="today">
+<span class="pill goldP" id="datePill"></span><span class="pill" id="monthPill"></span><span class="pill" id="themePill"></span>
+<h2 id="todayTitle"></h2><p class="small" id="todayDesc"></p>
+<div class="meta"><div class="box"><span>Dia</span><strong id="dayIndex"></strong></div><div class="box"><span>Semana</span><strong id="weekIndex"></strong></div><div class="box"><span>Tempo</span><strong>45 min</strong></div><div class="box"><span>Etapas</span><strong id="stepCount">0/5</strong></div></div>
+<div class="progress"><div class="bar" id="overallProgress"></div></div><p class="small" id="progressText"></p>
+<button class="gold" style="width:100%;margin-top:7px" onclick="startToday()">▶ Iniciar treino de hoje</button>
+</div>
+<div><div class="notice"><strong>Modo Banker:</strong> escolha um tema comercial para personalizar o treino ou deixe automático.</div><div class="lesson"><strong>Temas</strong><div class="topicGrid" id="advisorButtons"></div></div></div>
+</div></div>
+
+<div class="card" style="margin-top:10px"><h2>🎧 Áudio + fala</h2>
+<p class="small">O áudio usa a voz do próprio dispositivo. A gravação usa o microfone quando o navegador permitir.</p>
+<div class="field"><label>Frase</label><textarea id="audioText">Let's review your portfolio and discuss the next steps.</textarea></div>
+<div class="audioRow"><button class="gold" onclick="speakText()">🔊 Ouvir</button><button onclick="stopSpeaking()">⏹ Parar</button><button class="ok" onclick="startRecording()">🎙 Gravar</button><button class="soft" onclick="stopRecording()">⏹ Finalizar</button></div>
+<div class="small" id="recordStatus" style="margin-top:7px">Pronto.</div><audio id="audioPlayer" controls style="display:none"></audio>
+</div>
+</section>
+
+<section id="cronograma" class="panel"><div class="card"><h2>📅 Cronograma dos 9 meses</h2><p class="small">Estrutura baseada no seu cronograma original.</p><div id="monthGrid" class="grid g3"></div></div></section>
+
+<section id="relatorio" class="panel"><div class="card"><h2>📊 Relatório semanal</h2><div id="weeklyReport"></div><button class="gold" onclick="printReport()" style="width:100%;margin-top:10px">🖨 Salvar / imprimir PDF</button></div></section>
+
+<section id="historico" class="panel"><div class="card"><h2>📚 Histórico</h2><input id="historySearch" placeholder="Pesquisar..." oninput="renderHistory"><div style="overflow:auto;margin-top:10px"><table><thead><tr><th>Data</th><th>Status</th><th>Tema</th><th>Score</th><th>Erro</th></tr></thead><tbody id="history"></tbody></table></div></div></section>
+</main>
+
+<div class="drawer" id="drawer"><div class="side">
+<div class="drawerHead"><div><span class="pill goldP" id="panelDate"></span><span class="pill" id="panelMonth"></span><span class="pill" id="panelTheme"></span><h2>Treino</h2><p class="small" id="panelSub"></p></div><button class="soft" onclick="closeDrawer()">Fechar</button></div>
+<div class="stepbar" id="stepper"></div><div id="stepContent"></div>
+</div>
+<div class="stickyActions"><button class="soft" onclick="prevStep()">← Voltar</button><button onclick="saveStep()">💾 Salvar</button><button class="gold" onclick="completeAndNext()">Avançar →</button></div>
+</div>
+
+<script>
+const monthPlan=[
+ {m:1,title:'Base pessoal e rotina',goal:'Falar sobre você sem travar.',study:'Verb to be, present simple, perguntas básicas, rotina e trabalho.',topics:['Professional introduction','Daily routine','Family and personal life','Work responsibilities','Hobbies and preferences']},
+ {m:2,title:'Passado, futuro e carreira',goal:'Contar sua trajetória e objetivos.',study:'Past simple, future, carreira, metas e experiência.',topics:['Career story','Professional experience','Future goals','Strengths and weaknesses','Interview answers']},
+ {m:3,title:'Inglês financeiro básico',goal:'Explicar investimentos simples.',study:'Stock, bond, fund, portfolio, risk, return and diversification.',topics:['Stocks','Bonds and fixed income','Funds','Risk and return','Portfolio diversification']},
+ {m:4,title:'Atendimento ao cliente',goal:'Conduzir conversa inicial.',study:'Small talk, discovery, diagnóstico e follow-up.',topics:['Small talk','Discovery questions','Client goals','Risk profile','Follow-up and next steps']},
+ {m:5,title:'Produtos financeiros',goal:'Explicar produtos que você domina.',study:'Insurance, pension, credit, consortia, offshore.',topics:['Insurance','Retirement plans','Credit solutions','Consortia','Offshore basics']},
+ {m:6,title:'Reuniões e objeções',goal:'Responder pressão sem travar.',study:'Objection handling, fees, risk, liquidity and trust.',topics:['Fees objection','Risk objection','Liquidity concern','Why now','Trust and credibility']},
+ {m:7,title:'Macroeconomia',goal:'Comentar mercado em inglês.',study:'Inflation, interest rates, central banks and outlook.',topics:['Inflation','Interest rates','Central banks','GDP and growth','Market outlook']},
+ {m:8,title:'Apresentações profissionais',goal:'Apresentar tese ou proposta.',study:'Presentation structure, transitions and recommendations.',topics:['Asset allocation presentation','Fixed income thesis','Insurance planning','Estate planning','International investments']},
+ {m:9,title:'Simulações completas',goal:'Conduzir reunião ponta a ponta.',study:'Small talk, discovery, recommendation, objections and closing.',topics:['Conservative client','Aggressive client','Offshore client','Estate planning client','Full portfolio review']}
+];
+const topics=['Seguro','Crédito','Previdência','Offshore','Renda Fixa','Fundos','Asset Allocation','Estate Planning','Holding','Consórcio'];
+const startDate=new Date('2026-08-11T00:00:00'),totalDays=195;
+const steps=[{id:'microaula',label:'Microaula',mins:'10m'},{id:'vocab',label:'Vocabulário',mins:'10m'},{id:'dialogo',label:'Diálogo',mins:'10m'},{id:'roleplay',label:'Roleplay',mins:'10m'},{id:'producao',label:'Produção',mins:'5m'}];
+let currentStep=0,todayPlan=null,mediaRecorder=null,recordChunks=[];
+const $=id=>document.getElementById(id);
+function br(s){let[y,m,d]=s.split('-');return`${d}/${m}/${y}`}function fmt(d){return d.toISOString().slice(0,10)}
+function bday(d){let diff=Math.floor((d-startDate)/86400000);if(diff<0)return 1;let c=0;for(let i=0;i<=diff;i++){let x=new Date(startDate);x.setDate(x.getDate()+i);let w=x.getDay();if(w!==0&&w!==6)c++}return Math.min(totalDays,Math.max(1,c))}
+function custom(){return localStorage.getItem('advisorTopicMobile')||''}
+function setTopic(t){t?localStorage.setItem('advisorTopicMobile',t):localStorage.removeItem('advisorTopicMobile');renderHome()}
+function plan(d){let day=bday(d),week=Math.ceil(day/5),m=week<=4?1:week<=8?2:week<=12?3:week<=16?4:week<=20?5:week<=24?6:week<=28?7:week<=32?8:9,mo=monthPlan[m-1],topic=custom()||mo.topics[(day-1)%5];return{date:fmt(d),dayIdx:day,week,month:m,monthTitle:mo.title,goal:mo.goal,study:mo.study,topic,mo}}
+function entries(){try{return JSON.parse(localStorage.getItem('englishBankerMobile')||localStorage.getItem('englishBankerEntriesV7')||'[]')}catch(e){return[]}}
+function saveEntries(a){localStorage.setItem('englishBankerMobile',JSON.stringify(a))}
+function entry(d){return entries().find(e=>e.date===d)}
+function promptFor(id,p){let b=`I am a Brazilian Financial Advisor studying English to become a better Banker/Advisor. Today's theme is: ${p.topic}.`;if(id==='microaula')return`${b}\n\nCreate a practical 10-minute lesson. Explain in Portuguese, teach 10 useful expressions, give 5 Wealth Management examples and 3 common mistakes.`;if(id==='vocab')return`${b}\n\nGive me 10 useful words/expressions for HNW client meetings, with translation, example and one question.`;if(id==='dialogo')return`${b}\n\nCreate a short banker-client dialogue. Ask 5 comprehension questions and correct my answers.`;if(id==='roleplay')return`${b}\n\nAct as a realistic high-net-worth client. Ask one question at a time. After my answer, correct it and give a more professional banker version.`;return`${b}\n\nI will speak/write for 3 minutes. Score me 0-10, identify my main mistake and give one action for tomorrow.`}
+function renderHome(){todayPlan=plan(new Date());$('datePill').textContent='Hoje: '+br(todayPlan.date);$('monthPill').textContent=`Mês ${todayPlan.month}: ${todayPlan.monthTitle}`;$('themePill').textContent=todayPlan.topic;$('todayTitle').textContent=`Dia ${todayPlan.dayIdx}/${totalDays} • ${todayPlan.topic}`;$('todayDesc').textContent=`${todayPlan.goal} ${todayPlan.study}`;renderMetrics();renderChecklist();renderTopics();renderMonths();renderHistory();renderWeekly()}
+function renderChecklist(){let e=entry(todayPlan.date),n=steps.filter(s=>e?.steps?.[s.id]?.saved).length;$('stepCount').textContent=`${n}/5`;$('progressText').textContent=`${n}/5 etapas concluídas hoje.`;$('overallProgress').style.width=n/5*100+'%'}
+function renderTopics(){$('advisorButtons').innerHTML=topics.map(t=>`<button class="soft" data-t="${t}">${t}</button>`).join('')+`<button data-t="">Automático</button>`;$('advisorButtons').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>setTopic(b.dataset.t))}
+function renderMonths(){$('monthGrid').innerHTML=monthPlan.map((m,i)=>`<div class="month"><span class="pill">Mês ${m.m}</span><h3>${m.title}</h3><strong>Objetivo:</strong> ${m.goal}<p class="small">${m.study}</p><p>${m.topics.map(x=>`<span class="pill">${x}</span>`).join('')}</p></div>`).join('')}
+function startToday(){todayPlan=plan(new Date());currentStep=0;openDrawer()}
+function openDrawer(){$('panelDate').textContent=br(todayPlan.date);$('panelMonth').textContent=`Mês ${todayPlan.month}`;$('panelTheme').textContent=todayPlan.topic;$('panelSub').textContent=`Semana ${todayPlan.week} • 45 min`;$('drawer').classList.add('open');renderStepper();renderStep();loadStep()}
+function closeDrawer(){$('drawer').classList.remove('open')}
+function renderStepper(){let e=entry(todayPlan.date);$('stepper').innerHTML=steps.map((s,i)=>`<button class="step ${i===currentStep?'active':''} ${e?.steps?.[s.id]?.saved?'done':''}" data-i="${i}">${i+1}<br>${s.label}</button>`).join('');$('stepper').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{saveStep(false);currentStep=+b.dataset.i;renderStepper();renderStep();loadStep()})}
+function renderStep(){let s=steps[currentStep];$('stepContent').innerHTML=`<span class="pill goldP">Etapa ${currentStep+1}/5</span><span class="pill">${s.mins}</span><h2>${s.label}</h2><div class="lesson"><h3>🎧 Ouça o exercício</h3><button class="gold" id="speakBtn">🔊 Ouvir em inglês</button> <button id="stopBtn">⏹ Parar</button></div><div class="lesson"><h3>Prompt</h3><div class="prompt" id="activePrompt"></div><button class="soft" id="copyBtn" style="margin-top:8px;width:100%">Copiar prompt</button></div><div class="form"><div class="field"><label>Feedback da IA</label><textarea id="aiFeedbackField" placeholder="Cole aqui o feedback da IA."></textarea></div><div class="field"><label>Minha percepção</label><textarea id="personalField" placeholder="Como foi? Onde você travou?"></textarea></div><div class="field"><label>Score IA</label><input id="scoreField" type="number" min="0" max="10" step=".5"></div><div class="field"><label>Erro principal</label><input id="errorField" placeholder="Ex.: prepositions"></div><div class="field"><label>Próxima ação</label><input id="nextField" placeholder="Ex.: repetir 5 frases"></div><div class="field"><label>Frase favorita</label><input id="favoriteField" placeholder="Ex.: Let's review your portfolio."></div></div>`;$('activePrompt').innerText=promptFor(s.id,todayPlan);$('speakBtn').onclick=()=>speak($('activePrompt').innerText);$('stopBtn').onclick=stopSpeaking;$('copyBtn').onclick=()=>copy($('activePrompt').innerText)}
+function loadStep(){let s=entry(todayPlan.date)?.steps?.[steps[currentStep].id];if(!s)return;$('aiFeedbackField').value=s.aiFeedback||'';$('personalField').value=s.personal||'';$('scoreField').value=s.score||'';$('errorField').value=s.error||'';$('nextField').value=s.next||'';$('favoriteField').value=s.favorite||''}
+function saveStep(show=true){let a=entries(),i=a.findIndex(e=>e.date===todayPlan.date),e=i>=0?a[i]:{date:todayPlan.date,status:'Parcial',dayIdx:todayPlan.dayIdx,week:todayPlan.week,month:todayPlan.month,theme:todayPlan.topic,steps:{}};let id=steps[currentStep].id;e.theme=todayPlan.topic;e.steps[id]={saved:true,aiFeedback:$('aiFeedbackField')?.value||'',personal:$('personalField')?.value||'',score:$('scoreField')?.value||'',error:$('errorField')?.value||'',next:$('nextField')?.value||'',favorite:$('favoriteField')?.value||''};if(i>=0)a[i]=e;else a.push(e);saveEntries(a);renderHome();renderStepper();if(show)toast('Etapa salva ✓')}
+function prevStep(){saveStep(false);if(currentStep>0)currentStep--;renderStepper();renderStep();loadStep()}
+function completeAndNext(){saveStep(false);if(currentStep<steps.length-1){currentStep++;renderStepper();renderStep();loadStep()}else finishDay()}
+function finishDay(){saveStep(false);let a=entries(),i=a.findIndex(e=>e.date===todayPlan.date);if(i>=0){a[i].status='Feito';saveEntries(a)}renderHome();closeDrawer();toast('Dia concluído 🎉')}
+function renderMetrics(){let a=entries(),d=a.filter(e=>e.status==='Feito').length,p=a.filter(e=>e.status==='Parcial').length,t=a.length,adh=t?Math.round((d+p*.5)/t*100):0,s=a.flatMap(e=>steps.map(x=>+e.steps?.[x.id]?.score)).filter(Number.isFinite),er={};a.forEach(e=>steps.forEach(x=>{let q=e.steps?.[x.id]?.error;if(q)er[q]=(er[q]||0)+1}));let top=Object.entries(er).sort((x,y)=>y[1]-x[1])[0]?.[0]||'—';$('mDone').textContent=d;$('mAdh').textContent=adh+'%';$('mScore').textContent=s.length?(s.reduce((x,y)=>x+y,0)/s.length).toFixed(1):'0.0';$('mError').textContent=top}
+function avg(e){let a=steps.map(s=>+e.steps?.[s.id]?.score).filter(Number.isFinite);return a.length?(a.reduce((x,y)=>x+y,0)/a.length).toFixed(1):'—'}
+function renderHistory(){let q=($('historySearch')?.value||'').toLowerCase(),a=entries().slice().reverse();if(q)a=a.filter(e=>JSON.stringify(e).toLowerCase().includes(q));$('history').innerHTML=a.length?a.map(e=>`<tr><td>${br(e.date)}</td><td>${e.status}</td><td>${e.theme}</td><td>${avg(e)}</td><td>${steps.map(s=>e.steps?.[s.id]?.error).filter(Boolean).join(' | ')}</td></tr>`).join(''):'<tr><td colspan="5">Nenhum registro.</td></tr>'}
+function renderWeekly(){let w=todayPlan.week,a=entries().filter(e=>e.week===w),d=a.filter(e=>e.status==='Feito').length,p=a.filter(e=>e.status==='Parcial').length,s=a.flatMap(e=>steps.map(x=>+e.steps?.[x.id]?.score)).filter(Number.isFinite),er={};a.forEach(e=>steps.forEach(x=>{let q=e.steps?.[x.id]?.error;if(q)er[q]=(er[q]||0)+1}));let top=Object.entries(er).sort((x,y)=>y[1]-x[1])[0]?.[0]||'Nenhum registrado',av=s.length?(s.reduce((x,y)=>x+y,0)/s.length).toFixed(1):'—',adh=Math.round((d+p*.5)/5*100);$('weeklyReport').innerHTML=`<div class="grid g4"><div class="card metric"><h3>Semana</h3><div class="num">${w}</div></div><div class="card metric"><h3>Concluídos</h3><div class="num">${d}/5</div></div><div class="card metric"><h3>Score</h3><div class="num">${av}</div></div><div class="card metric"><h3>Aderência</h3><div class="num">${adh}%</div></div></div><div class="reportBox"><strong>Diagnóstico</strong><p class="small">Registros: ${a.length}. Principal dificuldade: ${top}.</p><p class="small"><strong>Foco:</strong> ${top==='Nenhum registrado'?'registre o erro principal em cada etapa.':'revise '+top+' e faça uma nova produção oral.'}</p></div>`}
+function printReport(){go('relatorio');setTimeout(()=>window.print(),150)}
+function go(id){document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));if(id==='relatorio')renderWeekly()}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>go(b.dataset.tab))
+function speak(text){if(!('speechSynthesis'in window)){toast('Voz não disponível neste navegador.');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.88;speechSynthesis.speak(u)}
+function speakText(){speak($('audioText').value)}function stopSpeaking(){if('speechSynthesis'in window)speechSynthesis.cancel()}
+async function startRecording(){if(!navigator.mediaDevices?.getUserMedia){toast('Gravação não disponível neste modo de abertura.');return}try{let stream=await navigator.mediaDevices.getUserMedia({audio:true});recordChunks=[];mediaRecorder=new MediaRecorder(stream);mediaRecorder.ondataavailable=e=>{if(e.data.size)recordChunks.push(e.data)};mediaRecorder.onstop=()=>{let blob=new Blob(recordChunks,{type:'audio/webm'});$('audioPlayer').src=URL.createObjectURL(blob);$('audioPlayer').style.display='block';stream.getTracks().forEach(t=>t.stop());$('recordStatus').textContent='Gravação pronta para ouvir.'};mediaRecorder.start();$('recordStatus').textContent='🔴 Gravando... fale em inglês.'}catch(e){$('recordStatus').textContent='Não foi possível acessar o microfone.'}}
+function stopRecording(){if(mediaRecorder&&mediaRecorder.state!=='inactive')mediaRecorder.stop()}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('Copiado ✓')}catch(e){let x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();document.execCommand('copy');x.remove();toast('Copiado ✓')}}
+function toast(msg){let t=document.createElement('div');t.textContent=msg;t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));background:#071b33;color:#fff;padding:11px 15px;border-radius:12px;z-index:100';document.body.appendChild(t);setTimeout(()=>t.remove(),1600)}
+document.addEventListener('DOMContentLoaded',renderHome);
+</script>
+</body></html>
